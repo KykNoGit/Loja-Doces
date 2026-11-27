@@ -5,33 +5,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="Imagens/doces.png" type="image/x-icon">
     <title>Loja de Doces rs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-creme: #fbf8f4;
+            --card-bg: #ffffff;
+            --chocolate: #3e2723;
+            --chocolate-hover: #281815;
+            --caramelo: #c87d55;
+            --caramelo-claro: #f5ebe4;
+            --texto-principal: #2d2420;
+            --texto-suave: #756760;
+            --borda: #eadfd7;
+            --verde: #2e7d32;
+            --verde-bg: #e8f5e9;
+            --vermelho: #c62828;
+            --vermelho-bg: #ffebee;
+        }
+
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f7f4ef;
-            padding: 15px;
-            max-width: 600px;
-            margin: 0 auto;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-creme);
+            color: var(--texto-principal);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 960px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .badge-topo {
+            display: inline-block;
+            background-color: var(--caramelo-claro);
+            color: var(--caramelo);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: var(--chocolate);
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: var(--texto-suave);
+            font-size: 0.95rem;
+        }
+
+        .vitrine {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            margin-bottom: 28px;
         }
 
         .card {
-            background: #fff;
-            border: 1px solid #ccc;
-            padding: 15px;
-            margin-bottom: 12px;
-            border-radius: 5px;
+            background: var(--card-bg);
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(62, 39, 35, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(62, 39, 35, 0.1);
         }
 
         .foto-container {
+            position: relative;
             width: 100%;
-            height: 180px;
-            background-color: #eee;
-            margin-bottom: 10px;
-            border-radius: 4px;
+            height: 200px;
+            background-color: #f0e8e1;
             overflow: hidden;
         }
 
@@ -40,90 +113,257 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.4s ease;
         }
 
-        button {
-            background-color: #4a3b32;
-            color: white;
+        .card:hover .foto-container img {
+            transform: scale(1.05);
+        }
+
+        .tag-estoque {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--chocolate);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tag-estoque.baixo {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .tag-estoque.esgotado {
+            background: var(--vermelho-bg);
+            color: var(--vermelho);
+        }
+
+        .card-conteudo {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .card-conteudo h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--texto-principal);
+            margin-bottom: 6px;
+        }
+
+        .preco {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--caramelo);
+            margin-bottom: 18px;
+        }
+
+        .preco span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--texto-suave);
+        }
+
+        button.btn-vender {
+            width: 100%;
+            background-color: var(--chocolate);
+            color: #ffffff;
             border: none;
-            padding: 10px 14px;
+            padding: 12px 16px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 10px;
             cursor: pointer;
-            border-radius: 3px;
-            font-size: 14px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
         }
 
-        button:hover {
-            background-color: #362a23;
+        button.btn-vender:hover:not(:disabled) {
+            background-color: var(--chocolate-hover);
         }
 
-        button:disabled {
-            background-color: #9e9e9e;
+        button.btn-vender:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        button.btn-vender:disabled {
+            background-color: #d7ccc8;
+            color: #795548;
             cursor: not-allowed;
         }
 
         .resumo {
-            background: #fff;
-            border: 1px solid #ccc;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 5px;
+            background: var(--card-bg);
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            padding: 22px 26px;
+            box-shadow: 0 6px 20px rgba(62, 39, 35, 0.05);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .resumo-info small {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--texto-suave);
+            margin-bottom: 4px;
+        }
+
+        .resumo-info h2 {
+            font-size: 1.85rem;
+            color: var(--verde);
+            font-weight: 700;
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: 1px solid var(--borda);
+            color: var(--texto-suave);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-reset:hover {
+            border-color: var(--chocolate);
+            color: var(--chocolate);
+            background-color: var(--caramelo-claro);
         }
 
         footer {
+            margin-top: 32px;
             text-align: center;
-            margin-top: 20px;
-            color: #555;
-            font-size: 14px;
+            color: var(--texto-suave);
+            font-size: 0.9rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--chocolate);
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+            opacity: 0;
+            transform: translateY(15px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 100;
+        }
+
+        .toast.mostrar {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         @media (max-width: 480px) {
-            body {
-                padding: 10px;
+            header h1 {
+                font-size: 1.9rem;
             }
-            .foto-container {
-                height: 150px;
+            .resumo {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .btn-reset {
+                width: 100%;
+            }
+            .toast {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+                text-align: center;
             }
         }
     </style>
 </head>
 <body>
 
-    <h1>Loja de Doces rs</h1>
+    <div class="container">
+        <header>
+            <span class="badge-topo">Confeitaria Artesanal</span>
+            <h1>Loja de Doces rs</h1>
+            <p>Doces fresquinhos feitos na hora — escolha o seu abaixo</p>
+        </header>
 
-    <div class="card">
-        <div class="foto-container">
-            <img src="Imagens/download.jpeg" alt="Bolo de Chocolate" loading="lazy">
-        </div>
-        <h3>Bolo de chocolate - R$ 20,00</h3>
-        <p>Estoque: <span id="estoque-p1">10</span></p>
-        <button id="btn-p1" onclick="vender('p1')">Vender 1 un.</button>
+        <main class="vitrine">
+            <article class="card">
+                <div class="foto-container">
+                    <img src="Imagens/download.jpeg" alt="Bolo de Chocolate" loading="lazy">
+                    <span class="tag-estoque" id="badge-p1">Restam <span id="estoque-p1">10</span> un.</span>
+                </div>
+                <div class="card-conteudo">
+                    <div>
+                        <h3>Bolo de chocolate</h3>
+                        <p class="preco">R$ 20,00 <span>/ unidade</span></p>
+                    </div>
+                    <button class="btn-vender" id="btn-p1" onclick="vender('p1')">Vender 1 unidade</button>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="foto-container">
+                    <img src="Imagens/download3.jpeg" alt="Brigadeiro de Nutella" loading="lazy">
+                    <span class="tag-estoque" id="badge-p2">Restam <span id="estoque-p2">10</span> un.</span>
+                </div>
+                <div class="card-conteudo">
+                    <div>
+                        <h3>Brigadeiro de Nutella</h3>
+                        <p class="preco">R$ 5,50 <span>/ unidade</span></p>
+                    </div>
+                    <button class="btn-vender" id="btn-p2" onclick="vender('p2')">Vender 1 unidade</button>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="foto-container">
+                    <img src="Imagens/dowload2.jpeg" alt="Bolo de Cenoura" loading="lazy">
+                    <span class="tag-estoque" id="badge-p3">Restam <span id="estoque-p3">10</span> un.</span>
+                </div>
+                <div class="card-conteudo">
+                    <div>
+                        <h3>Bolo de cenoura</h3>
+                        <p class="preco">R$ 25,00 <span>/ unidade</span></p>
+                    </div>
+                    <button class="btn-vender" id="btn-p3" onclick="vender('p3')">Vender 1 unidade</button>
+                </div>
+            </article>
+        </main>
+
+        <section class="resumo">
+            <div class="resumo-info">
+                <small>Total Faturado no Caixa</small>
+                <h2>R$ <span id="total">0,00</span></h2>
+            </div>
+            <button class="btn-reset" onclick="reporEstoque()">Repor estoque e zerar caixa</button>
+        </section>
+
+        <footer>
+            Compra tudo viu fessor
+        </footer>
     </div>
 
-    <div class="card">
-        <div class="foto-container">
-            <img src="Imagens/download3.jpeg" alt="Brigadeiro de Nutella" loading="lazy">
-        </div>
-        <h3>Brigadeiro de Nutella - R$ 5,50</h3>
-        <p>Estoque: <span id="estoque-p2">10</span></p>
-        <button id="btn-p2" onclick="vender('p2')">Vender 1 un.</button>
-    </div>
-
-    <div class="card">
-        <div class="foto-container"> 
-            <img src="Imagens/dowload2.jpeg" alt="Bolo de Cenoura" loading="lazy">
-        </div>
-        <h3>Bolo de cenoura - R$ 25,00</h3>
-        <p>Estoque: <span id="estoque-p3">10</span></p>
-        <button id="btn-p3" onclick="vender('p3')">Vender 1 un.</button>
-    </div>
-
-    <div class="resumo">
-        <h2>Total Faturado: R$ <span id="total">0,00</span></h2>
-    </div>
-
-    <footer>
-        Compra tudo viu fessor
-    </footer>
+    <div class="toast" id="toast"></div>
 
     <script>
         class Produto {
@@ -141,6 +381,41 @@
         };
 
         let totalFaturado = 0;
+        let toastTimer;
+
+        function mostrarAviso(mensagem) {
+            const toast = document.getElementById("toast");
+            toast.innerText = mensagem;
+            toast.classList.add("mostrar");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("mostrar");
+            }, 2600);
+        }
+
+        function atualizarInterfaceProduto(id) {
+            const produto = produtos[id];
+            const badge = document.getElementById(`badge-${id}`);
+            const botao = document.getElementById(`btn-${id}`);
+
+            if (produto.estoque === 0) {
+                badge.className = "tag-estoque esgotado";
+                badge.innerHTML = "Esgotado";
+                botao.disabled = true;
+                botao.innerText = "Indisponível";
+            } else if (produto.estoque <= 3) {
+                badge.className = "tag-estoque baixo";
+                badge.innerHTML = `Últimas <span id="estoque-${id}">${produto.estoque}</span> un.`;
+                botao.disabled = false;
+                botao.innerText = "Vender 1 unidade";
+            } else {
+                badge.className = "tag-estoque";
+                badge.innerHTML = `Restam <span id="estoque-${id}">${produto.estoque}</span> un.`;
+                botao.disabled = false;
+                botao.innerText = "Vender 1 unidade";
+            }
+        }
 
         function vender(id) {
             const produto = produtos[id];
@@ -149,19 +424,23 @@
                 produto.estoque--;
                 totalFaturado += produto.preco;
 
-                document.getElementById(`estoque-${id}`).innerText = produto.estoque;
+                atualizarInterfaceProduto(id);
                 document.getElementById("total").innerText = totalFaturado.toFixed(2).replace('.', ',');
 
-                if (produto.estoque === 0) {
-                    const botao = document.getElementById(`btn-${id}`);
-                    botao.disabled = true;
-                    botao.innerText = "Esgotado";
-                }
-
-                alert(`Você vendeu 1x ${produto.nome}! Restam: ${produto.estoque}`);
-            } else {
-                alert(`O produto ${produto.nome} está esgotado!`);
+                mostrarAviso(`+1 ${produto.nome} vendido! Restam ${produto.estoque} no estoque.`);
             }
+        }
+
+        function reporEstoque() {
+            totalFaturado = 0;
+            document.getElementById("total").innerText = "0,00";
+
+            for (const id in produtos) {
+                produtos[id].estoque = 10;
+                atualizarInterfaceProduto(id);
+            }
+
+            mostrarAviso("Estoque reposto e caixa zerado!");
         }
     </script>
 </body>
