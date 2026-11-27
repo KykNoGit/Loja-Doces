@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="Imagens/doces.png" type="image/x-icon">
+    <title>Loja de Doces rs</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f4ef;
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 5px;
+        }
+
+        .foto-container {
+            width: 100%;
+            height: 180px;
+            background-color: #eee;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .foto-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        button {
+            background-color: #4a3b32;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #362a23;
+        }
+
+        button:disabled {
+            background-color: #9e9e9e;
+            cursor: not-allowed;
+        }
+
+        .resumo {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .foto-container {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Loja de Doces rs</h1>
+
+    <div class="card">
+        <div class="foto-container">
+            <img src="Imagens/download.jpeg" alt="Bolo de Chocolate" loading="lazy">
+        </div>
+        <h3>Bolo de chocolate - R$ 20,00</h3>
+        <p>Estoque: <span id="estoque-p1">10</span></p>
+        <button id="btn-p1" onclick="vender('p1')">Vender 1 un.</button>
+    </div>
+
+    <div class="card">
+        <div class="foto-container">
+            <img src="Imagens/download3.jpeg" alt="Brigadeiro de Nutella" loading="lazy">
+        </div>
+        <h3>Brigadeiro de Nutella - R$ 5,50</h3>
+        <p>Estoque: <span id="estoque-p2">10</span></p>
+        <button id="btn-p2" onclick="vender('p2')">Vender 1 un.</button>
+    </div>
+
+    <div class="card">
+        <div class="foto-container"> 
+            <img src="Imagens/dowload2.jpeg" alt="Bolo de Cenoura" loading="lazy">
+        </div>
+        <h3>Bolo de cenoura - R$ 25,00</h3>
+        <p>Estoque: <span id="estoque-p3">10</span></p>
+        <button id="btn-p3" onclick="vender('p3')">Vender 1 un.</button>
+    </div>
+
+    <div class="resumo">
+        <h2>Total Faturado: R$ <span id="total">0,00</span></h2>
+    </div>
+
+    <footer>
+        Compra tudo viu fessor
+    </footer>
+
+    <script>
+        class Produto {
+            constructor(nome, preco) {
+                this.nome = nome;
+                this.preco = preco;
+                this.estoque = 10;
+            }
+        }
+
+        const produtos = {
+            'p1': new Produto("Bolo de chocolate", 20.00),
+            'p2': new Produto("Brigadeiro de Nutella", 5.50),
+            'p3': new Produto("Bolo de cenoura", 25.00)
+        };
+
+        let totalFaturado = 0;
+
+        function vender(id) {
+            const produto = produtos[id];
+
+            if (produto.estoque > 0) {
+                produto.estoque--;
+                totalFaturado += produto.preco;
+
+                document.getElementById(`estoque-${id}`).innerText = produto.estoque;
+                document.getElementById("total").innerText = totalFaturado.toFixed(2).replace('.', ',');
+
+                if (produto.estoque === 0) {
+                    const botao = document.getElementById(`btn-${id}`);
+                    botao.disabled = true;
+                    botao.innerText = "Esgotado";
+                }
+
+                alert(`Você vendeu 1x ${produto.nome}! Restam: ${produto.estoque}`);
+            } else {
+                alert(`O produto ${produto.nome} está esgotado!`);
+            }
+        }
+    </script>
+</body>
+</html>
